@@ -111,7 +111,7 @@ InitTestScene*.unity*
 
 # Project Specific Files
 # Run Data
-/[Aa]ssets/StreamingAssets/Checkpoints
+/[Aa]ssets/StreamingAssets/
 
 # VSCode settings and files
 .vscode
