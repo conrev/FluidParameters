@@ -1,0 +1,32 @@
+fileFormatVersion: 2
+guid: 73508ffd89df60d41bd9ab48242caac2
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontName: Montserrat
+  fontNames:
+  - Montserrat
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 707bd0423b0cd2148b11dd453fd24679, type: 3}
+  - {fileID: 12800000, guid: b2c6e6d390157094aad6cf408175278c, type: 3}
+  - {fileID: 12800000, guid: c0bedfaf011954241b1a5c9a1ef7b48c, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 185061
+  packageName: C.V.P - Eucalyptus Forest
+  packageVersion: v.3.0
+  assetPath: Assets/DE Environment/AE Alexander Elert/AE Core/Shared Assets/Fonts/Montserrat/Montserrat-ExtraLight.ttf
+  uploadId: 448614

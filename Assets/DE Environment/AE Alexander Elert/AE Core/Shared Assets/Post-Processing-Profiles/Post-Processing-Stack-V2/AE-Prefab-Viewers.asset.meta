@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 461c2523c7dcd94418a8e65c990f02ef
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 185061
+  packageName: C.V.P - Eucalyptus Forest
+  packageVersion: v.3.0
+  assetPath: Assets/DE Environment/AE Alexander Elert/AE Core/Shared Assets/Post-Processing-Profiles/Post-Processing-Stack-V2/AE-Prefab-Viewers.asset
+  uploadId: 448614

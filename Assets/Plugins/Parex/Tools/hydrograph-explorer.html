@@ -1,0 +1,1227 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>Stage Hydrograph Explorer</title>
+
+<style>
+  :root {
+    --surface:      #f6f7f6;
+    --panel:        #ffffff;
+    --panel-sunk:   #eef1f0;
+    --line:         #d8dedd;
+    --line-soft:    #e7ebea;
+    --ink:          #12181a;
+    --ink-2:        #3d4a4c;
+    --muted:        #5c6a6c;
+    --water:        #0089a3;
+    --water-fill:   rgba(0, 137, 163, 0.20);
+    --dry:          #b27a28;
+    --dry-fill:     rgba(178, 122, 40, 0.18);
+    --datum:        #2b3538;
+    --focus:        #0089a3;
+    --warm-band:    rgba(92, 106, 108, 0.07);
+
+    --font-ui: "Segoe UI Variable Display", "Segoe UI", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+
+    --r: 3px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface:    #101416;
+      --panel:      #171c1f;
+      --panel-sunk: #1e2427;
+      --line:       #2c3538;
+      --line-soft:  #232a2d;
+      --ink:        #e6edec;
+      --ink-2:      #b9c6c5;
+      --muted:      #8fa0a0;
+      --water:      #2299b2;
+      --water-fill: rgba(34, 153, 178, 0.24);
+      --dry:        #c08736;
+      --dry-fill:   rgba(192, 135, 54, 0.22);
+      --datum:      #c8d3d2;
+      --focus:      #2299b2;
+      --warm-band:  rgba(143, 160, 160, 0.09);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --surface:    #101416;
+    --panel:      #171c1f;
+    --panel-sunk: #1e2427;
+    --line:       #2c3538;
+    --line-soft:  #232a2d;
+    --ink:        #e6edec;
+    --ink-2:      #b9c6c5;
+    --muted:      #8fa0a0;
+    --water:      #2299b2;
+    --water-fill: rgba(34, 153, 178, 0.24);
+    --dry:        #c08736;
+    --dry-fill:   rgba(192, 135, 54, 0.22);
+    --datum:      #c8d3d2;
+    --focus:      #2299b2;
+    --warm-band:  rgba(143, 160, 160, 0.09);
+  }
+
+  :root[data-theme="light"] {
+    --surface:    #f6f7f6;
+    --panel:      #ffffff;
+    --panel-sunk: #eef1f0;
+    --line:       #d8dedd;
+    --line-soft:  #e7ebea;
+    --ink:        #12181a;
+    --ink-2:      #3d4a4c;
+    --muted:      #5c6a6c;
+    --water:      #0089a3;
+    --water-fill: rgba(0, 137, 163, 0.20);
+    --dry:        #b27a28;
+    --dry-fill:   rgba(178, 122, 40, 0.18);
+    --datum:      #2b3538;
+    --focus:      #0089a3;
+    --warm-band:  rgba(92, 106, 108, 0.07);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 20px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  /* ---- header ---- */
+  header { display: flex; flex-direction: column; gap: 6px; }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(24px, 3.2vw, 33px);
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+
+  .lede {
+    margin: 0;
+    max-width: 66ch;
+    color: var(--ink-2);
+  }
+
+  /* ---- layout ---- */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 18px;
+    align-items: start;
+  }
+
+  @media (max-width: 920px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+  }
+
+  /* ---- chart ---- */
+  .chart-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .chart-title { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .key {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+
+  .swatch {
+    width: 11px; height: 11px;
+    border-radius: 2px;
+    flex: none;
+  }
+  .swatch.water { background: var(--water); }
+  .swatch.dry   { background: var(--dry); }
+  .swatch.datum {
+    width: 14px; height: 0;
+    border-top: 2px dashed var(--datum);
+    border-radius: 0;
+  }
+  .swatch.warm {
+    background: var(--warm-band);
+    border: 1px solid var(--line);
+  }
+
+  .warn {
+    display: none;
+    gap: 9px;
+    align-items: flex-start;
+    padding: 9px 16px 10px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--dry);
+    background: var(--dry-fill);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .warn.on { display: flex; }
+  .warn .mark { font-family: var(--font-mono); font-weight: 600; flex: none; }
+
+  .chart-wrap { position: relative; padding: 6px 8px 2px; }
+  svg { display: block; width: 100%; height: auto; }
+
+  .tip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 8px 10px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.13);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity .09s ease;
+    z-index: 5;
+    font-variant-numeric: tabular-nums;
+  }
+  .tip.on { opacity: 1; }
+  .tip b { font-weight: 600; }
+  .tip .state { display: block; margin-top: 2px; }
+  .tip .state.flow { color: var(--water); }
+  .tip .state.dryv { color: var(--dry); }
+  .tip .state.warmv { color: var(--muted); }
+
+  /* ---- stat tiles ---- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+    gap: 1px;
+    background: var(--line-soft);
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .tile { background: var(--panel); padding: 11px 14px 12px; }
+
+  .tile .k {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .tile .v {
+    font-family: var(--font-mono);
+    font-size: 17px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .tile .v.flow { color: var(--water); }
+  .tile .v.dryv { color: var(--dry); }
+  .tile .u { font-size: 11px; color: var(--muted); margin-left: 2px; }
+  .tile .note { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* ---- controls ---- */
+  .controls { display: flex; flex-direction: column; }
+
+  .group { padding: 14px 16px 16px; border-bottom: 1px solid var(--line-soft); }
+  .group:last-child { border-bottom: 0; }
+
+  .group-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 8px; margin-bottom: 3px;
+  }
+
+  .group-title {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 2px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .tag.search { color: var(--water); border-color: color-mix(in srgb, var(--water) 45%, transparent); }
+
+  .group-note { font-size: 11.5px; color: var(--muted); margin: 0 0 12px; }
+
+  .ctrl { display: flex; flex-direction: column; gap: 3px; margin-top: 13px; }
+  .ctrl:first-of-type { margin-top: 0; }
+
+  .ctrl-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+
+  .ctrl label { font-size: 12.5px; font-weight: 500; color: var(--ink); }
+
+  .ctrl output {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-2);
+  }
+
+  .hint { font-size: 11px; color: var(--muted); line-height: 1.45; }
+
+  input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 18px;
+    background: transparent;
+    margin: 1px 0 0;
+    cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-runnable-track {
+    height: 3px; border-radius: 2px; background: var(--panel-sunk);
+    border: 1px solid var(--line);
+  }
+  input[type=range]::-moz-range-track {
+    height: 3px; border-radius: 2px; background: var(--panel-sunk);
+    border: 1px solid var(--line);
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 14px; height: 14px; margin-top: -6.5px;
+    border-radius: 50%;
+    background: var(--water);
+    border: 2px solid var(--panel);
+    box-shadow: 0 0 0 1px var(--water);
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--water);
+    border: 2px solid var(--panel);
+    box-shadow: 0 0 0 1px var(--water);
+  }
+  input[type=range]:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+  /* ---- presets ---- */
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+
+  .chip {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 2px;
+    border: 1px solid var(--line);
+    background: var(--panel-sunk);
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: border-color .12s ease, color .12s ease;
+  }
+  .chip:hover { border-color: var(--water); color: var(--ink); }
+  .chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  /* ---- vector ---- */
+  .vec-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+
+  .copy {
+    font-family: var(--font-ui);
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 2px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .copy:hover { border-color: var(--water); color: var(--ink); }
+  .copy:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .vec {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.75;
+    background: var(--panel-sunk);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r);
+    padding: 9px 11px;
+    overflow-x: auto;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-2);
+  }
+  .vec .n { color: var(--muted); }
+  .vec .sep {
+    display: block;
+    margin: 7px 0 5px;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  footer {
+    font-size: 12.5px;
+    color: var(--muted);
+    max-width: 74ch;
+    border-top: 1px solid var(--line-soft);
+    padding-top: 14px;
+  }
+  footer code {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    background: var(--panel-sunk);
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+  footer p { margin: 0 0 9px; }
+  footer p:last-child { margin-bottom: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+<style>
+  .theme-toggle {
+    position: fixed; top: 12px; right: 14px; z-index: 50;
+    font-family: var(--font-mono, monospace); font-size: 12px;
+    padding: 6px 11px; border: 1px solid var(--line); border-radius: 4px;
+    background: var(--panel); color: var(--ink-2); cursor: pointer;
+  }
+  .theme-toggle:hover { border-color: var(--water); color: var(--ink); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme">Theme</button>
+
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow">Parex Â· boundary conditions</span>
+    <h1>Stage hydrograph explorer</h1>
+    <p class="lede">
+      A lake-fed system is forced by water <em>level</em>, not discharge â€” flow through the channels is an
+      outcome of head and geometry. What matters is where the curve sits relative to the sill: above it the
+      channels flow, below it the system is dry. The shaded band before <em>t</em>&nbsp;=&nbsp;0 is the warm-up,
+      which is simulated but never recorded â€” it exists so the level arrives at the season already settled.
+    </p>
+  </header>
+
+  <div class="layout">
+
+    <section class="panel">
+      <div class="chart-head">
+        <span class="chart-title">Water surface elevation, warm-up through one season</span>
+        <div class="legend">
+          <span class="key"><span class="swatch water"></span>Channels flowing</span>
+          <span class="key"><span class="swatch dry"></span>Below sill Â· dry</span>
+          <span class="key"><span class="swatch datum"></span>Sill (weir crest)</span>
+          <span class="key"><span class="swatch warm"></span>Warm-up Â· not recorded</span>
+        </div>
+      </div>
+
+      <div class="warn" id="warn">
+        <span class="mark">!</span>
+        <span id="warnText"></span>
+      </div>
+
+      <div class="chart-wrap" id="chartWrap">
+        <svg id="chart" role="img" aria-label="Stage hydrograph across warm-up and one seasonal cycle"></svg>
+        <div class="tip" id="tip"></div>
+      </div>
+
+      <div class="stats">
+        <div class="tile">
+          <span class="k">Peak</span>
+          <span class="v flow" id="sPeak">â€”</span><span class="u">m vs sill</span>
+        </div>
+        <div class="tile">
+          <span class="k">Floor</span>
+          <span class="v dryv" id="sFloor">â€”</span><span class="u">m vs sill</span>
+        </div>
+        <div class="tile">
+          <span class="k">Season flowing</span>
+          <span class="v" id="sAbove">â€”</span><span class="u">%</span>
+          <span class="note" id="sAboveSec">â€”</span>
+        </div>
+        <div class="tile">
+          <span class="k">Longest spell</span>
+          <span class="v" id="sSpell">â€”</span><span class="u">s</span>
+          <span class="note">unbroken flow</span>
+        </div>
+        <div class="tile">
+          <span class="k">Season rise rate</span>
+          <span class="v" id="sRate">â€”</span><span class="u">m/s</span>
+          <span class="note">peak, within the season</span>
+        </div>
+        <div class="tile">
+          <span class="k">Spin-up rate</span>
+          <span class="v" id="sSpin">â€”</span><span class="u">m/s</span>
+          <span class="note" id="sSpinNote">â€”</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel controls">
+
+      <div class="group">
+        <div class="group-head"><span class="group-title">Regimes</span></div>
+        <p class="group-note">Four seasons grounded in Lake Condah / Budj Bim studies. Hover a chip for the rationale, click to load, then adjust.</p>
+        <div class="presets" id="presets"></div>
+      </div>
+
+      <div class="group">
+        <div class="group-head">
+          <span class="group-title">Datum</span>
+          <span class="tag">Fixed</span>
+        </div>
+        <p class="group-note">Taken from the terrain and the experiment design â€” hold these constant across a sweep.</p>
+        <div id="groupDatum"></div>
+      </div>
+
+      <div class="group">
+        <div class="group-head">
+          <span class="group-title">Warm-up</span>
+          <span class="tag">Setup</span>
+        </div>
+        <p class="group-note">
+          Negative simulated time. Not part of the parameter vector â€” these are recorder and hydrograph
+          settings, identical across a sweep.
+        </p>
+        <div id="groupWarmup"></div>
+      </div>
+
+      <div class="group">
+        <div class="group-head">
+          <span class="group-title">Search space</span>
+          <span class="tag search">5 dimensions</span>
+        </div>
+        <p class="group-note">
+          The parameters worth eliciting preferences over. In a two-frame setup only the first two are
+          visible â€” the rest are timing, which a pair of stills cannot express.
+        </p>
+        <div id="groupSearch"></div>
+      </div>
+
+      <div class="group">
+        <div class="vec-row">
+          <span class="group-title">Parameter vector</span>
+          <button class="copy" id="copyBtn" type="button">Copy</button>
+        </div>
+        <div class="vec" id="vec"></div>
+      </div>
+
+    </aside>
+  </div>
+
+  <footer>
+    <p>
+      The curve is evaluated exactly as <code>ParexStageHydrograph.Evaluate()</code> does: a smoothstep rise, an
+      optional held peak, then a smoothstep recession, repeating each period. Smoothstep rather than linear ramps
+      because a corner in boundary height sends an artificial surge into the domain that looks like a real wave.
+    </p>
+    <p>
+      Negative time is the spin-up ramp. Imposing a level outright makes the per-step deficit equal to the whole
+      depth, so the boundary injects it in one step and the solver answers with a surge; ramping keeps the deficit
+      small throughout, which preserves the pinned-level behaviour without the shock. Size the modifier
+      <code>Strength</code> above <em>both</em> rate tiles â€” whichever is larger is the binding one.
+    </p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---- curve maths: mirrors ParexStageHydrograph.cs exactly ----
+  function smoothStep(from, to, t) {
+    t = Math.min(1, Math.max(0, t));
+    t = -2 * t * t * t + 3 * t * t;
+    return to * t + from * (1 - t);
+  }
+  function repeat(t, len) {
+    return Math.min(Math.max(t - Math.floor(t / len) * len, 0), len);
+  }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+  function shape(u, p) {
+    const hold = clamp(p.peakDuration, 0, 0.9);
+    const span = Math.max(1e-4, 1 - hold);
+    const rise = span * clamp(p.riseFraction, 0.01, 0.99);
+    const fall = Math.max(1e-4, span - rise);
+    if (u < rise) return smoothStep(0, 1, u / rise);
+    if (u < rise + hold) return 1;
+    return smoothStep(1, 0, (u - rise - hold) / fall);
+  }
+
+  function evaluateSeason(t, p) {
+    const cycle = Math.max(1e-4, p.period);
+    const u = repeat(t / cycle - p.peakPhase, 1);
+    return p.sillElevation + p.baseStage + p.amplitude * shape(u, p);
+  }
+
+  // Negative time is the warm-up ramp, exactly as Evaluate() handles it: hold the start
+  // elevation until the ramp begins, then smoothstep up to the season's t=0 value.
+  function evaluate(t, p) {
+    if (t < 0) {
+      if (p.spinUpDuration <= 0) return evaluateSeason(0, p);
+      const k = clamp(1 + t / p.spinUpDuration, 0, 1);
+      return smoothStep(p.sillElevation + p.spinUpStart, evaluateSeason(0, p), k);
+    }
+    return evaluateSeason(t, p);
+  }
+
+  // ---- parameters ----
+  const SPEC = [
+    { key: "sillElevation",  label: "Sill elevation",  group: "datum",  min: 0,  max: 200,  step: 0.5, dp: 1, unit: "m",
+      hint: "Weir crest from the DEM. Every value below is measured against this." },
+    { key: "period",         label: "Period",          group: "datum",  min: 60, max: 3600, step: 10,  dp: 0, unit: "s",
+      hint: "One seasonal cycle, in simulated seconds." },
+
+    { key: "warmupDuration", label: "Warm-up duration", group: "warmup", min: 0, max: 900, step: 10, dp: 0, unit: "s",
+      hint: "Recorder field. Stepped before the schedule starts, so nothing here lands in the library." },
+    { key: "spinUpDuration", label: "Spin-up duration", group: "warmup", min: 0, max: 900, step: 10, dp: 0, unit: "s",
+      hint: "Length of the ramp itself. Set it equal to the warm-up, never longer." },
+    { key: "spinUpStart",    label: "Spin-up start",    group: "warmup", min: -8, max: 4, step: 0.05, dp: 2, unit: "m vs sill",
+      hint: "Where the ramp begins. Below the starting water surface it drains; above it, it fills." },
+
+    { key: "baseStage",      label: "Base stage",      group: "search", min: -4,   max: 4,    step: 0.05, dp: 2, unit: "m",
+      hint: "Dry-season floor. Negative sits below the sill and flow stops entirely." },
+    { key: "amplitude",      label: "Amplitude",       group: "search", min: 0,    max: 6,    step: 0.05, dp: 2, unit: "m",
+      hint: "Seasonal range from the floor up to the peak." },
+    { key: "peakPhase",      label: "Peak phase",      group: "search", min: 0,    max: 1,    step: 0.01, dp: 2, unit: "",
+      hint: "Where in the cycle the rise begins, as a fraction of the period." },
+    { key: "riseFraction",   label: "Rise fraction",   group: "search", min: 0.01, max: 0.99, step: 0.01, dp: 2, unit: "",
+      hint: "Below 0.5 gives a fast rise and slow recession â€” the shape of a flood pulse." },
+    { key: "peakDuration",   label: "Peak duration",   group: "search", min: 0,    max: 0.9,  step: 0.01, dp: 2, unit: "",
+      hint: "Fraction of the cycle the peak is held before receding." }
+  ];
+
+  // Order of ParexStageHydrograph.ParameterNames â€” the copied array must match
+  // ParameterValues positionally, which is NOT the order the sliders appear in.
+  const VECTOR_ORDER = [
+    "sillElevation", "baseStage", "amplitude", "period", "peakPhase", "riseFraction", "peakDuration"
+  ];
+
+  const SETUP_KEYS = ["warmupDuration", "spinUpDuration", "spinUpStart"];
+
+  const P = {
+    sillElevation: 100, period: 600,
+    warmupDuration: 120, spinUpDuration: 120, spinUpStart: -1.5,
+    baseStage: -0.4, amplitude: 1.2, peakPhase: 0.12, riseFraction: 0.55, peakDuration: 0.10
+  };
+
+  // Four characteristic seasons for Lake Condah / Budj Bim, each grounded in the aquaculture literature.
+  // The `note` is shown on hover; the values set only the five search axes (sill and period stay fixed).
+  const PRESETS = [
+    { name: "Natural winter-fill",
+      note: "Unmanaged Mediterranean regime: autumn-winter fill, spring peak, summer drawdown below the sill. (Builth 2002; Coutts et al. 1978)",
+      v: { baseStage: -0.4, amplitude: 1.2, peakPhase: 0.12, riseFraction: 0.55, peakDuration: 0.10 } },
+    { name: "Weir-held (engineered)",
+      note: "Gunditjmara water management: base kept above the sill, long plateau holds high water across seasons. (Builth 2002/2014; McNiven et al. 2012)",
+      v: { baseStage: 0.30, amplitude: 0.9, peakPhase: 0.10, riseFraction: 0.50, peakDuration: 0.40 } },
+    { name: "Autumn freshet",
+      note: "Eel-migration flood pulse: fast autumn rise, slow recession -- the harvest window at the stone traps. (Sloane 1984; Beumer 1996)",
+      v: { baseStage: -0.2, amplitude: 1.4, peakPhase: 0.12, riseFraction: 0.22, peakDuration: 0.08 } },
+    { name: "Drought / El Nino",
+      note: "Lean ENSO/IOD year: a weak fill that barely crests the sill, testing trap function at low stage. (Ummenhofer et al. 2009)",
+      v: { baseStage: -0.7, amplitude: 0.75, peakPhase: 0.12, riseFraction: 0.50, peakDuration: 0.08 } }
+  ];
+
+  const inputs = {};
+
+  function groupHost(g) {
+    if (g === "datum")  return document.getElementById("groupDatum");
+    if (g === "warmup") return document.getElementById("groupWarmup");
+    return document.getElementById("groupSearch");
+  }
+
+  function buildControls() {
+    SPEC.forEach(function (s) {
+      const host = groupHost(s.group);
+
+      const ctrl = document.createElement("div");
+      ctrl.className = "ctrl";
+
+      const top = document.createElement("div");
+      top.className = "ctrl-top";
+
+      const lab = document.createElement("label");
+      lab.textContent = s.label;
+      lab.setAttribute("for", "in_" + s.key);
+
+      const out = document.createElement("output");
+      out.id = "out_" + s.key;
+
+      top.appendChild(lab);
+      top.appendChild(out);
+
+      const inp = document.createElement("input");
+      inp.type = "range";
+      inp.id = "in_" + s.key;
+      inp.min = s.min; inp.max = s.max; inp.step = s.step;
+      inp.value = P[s.key];
+      inp.addEventListener("input", function () {
+        P[s.key] = parseFloat(inp.value);
+        render();
+      });
+
+      const hint = document.createElement("div");
+      hint.className = "hint";
+      hint.textContent = s.hint;
+
+      ctrl.appendChild(top);
+      ctrl.appendChild(inp);
+      ctrl.appendChild(hint);
+      host.appendChild(ctrl);
+
+      inputs[s.key] = { input: inp, output: out, spec: s };
+    });
+
+    const ph = document.getElementById("presets");
+    PRESETS.forEach(function (preset) {
+      const b = document.createElement("button");
+      b.className = "chip";
+      b.type = "button";
+      b.textContent = preset.name;
+      b.title = preset.note;   // hover for the rationale + citation
+      b.addEventListener("click", function () {
+        Object.keys(preset.v).forEach(function (k) {
+          P[k] = preset.v[k];
+          if (inputs[k]) inputs[k].input.value = preset.v[k];
+        });
+        render();
+      });
+      ph.appendChild(b);
+    });
+  }
+
+  // ---- sampling ----
+  const N = 720;
+
+  // Season statistics are computed over [0, period] only. Warm-up is not part of the
+  // recorded window, so letting it into these numbers would misreport every run.
+  function sampleSeason() {
+    const rel = new Float64Array(N + 1);
+    for (let i = 0; i <= N; i++) {
+      rel[i] = evaluateSeason(P.period * i / N, P) - P.sillElevation;
+    }
+    return rel;
+  }
+
+  function sampleChart() {
+    const t0 = -P.warmupDuration;
+    const t1 = P.period;
+    const rel = new Float64Array(N + 1);
+    const ts = new Float64Array(N + 1);
+    for (let i = 0; i <= N; i++) {
+      const t = t0 + (t1 - t0) * i / N;
+      ts[i] = t;
+      rel[i] = evaluate(t, P) - P.sillElevation;
+    }
+    return { rel: rel, t: ts, t0: t0, t1: t1 };
+  }
+
+  function stats(rel) {
+    let peak = -Infinity, floor = Infinity, above = 0, maxRate = 0;
+    const dt = P.period / N;
+
+    for (let i = 0; i <= N; i++) {
+      if (rel[i] > peak) peak = rel[i];
+      if (rel[i] < floor) floor = rel[i];
+      if (rel[i] > 0) above++;
+      if (i > 0) {
+        const r = (rel[i] - rel[i - 1]) / dt;
+        if (r > maxRate) maxRate = r;
+      }
+    }
+
+    // Longest unbroken spell above the sill. The curve is periodic, so a spell
+    // can straddle t=0 â€” scan twice round and cap at one full period.
+    let longest = 0, run = 0;
+    for (let i = 0; i < 2 * N; i++) {
+      if (rel[i % N] > 0) { run++; if (run > longest) longest = run; }
+      else run = 0;
+    }
+    longest = Math.min(longest, N);
+
+    return {
+      peak: peak, floor: floor,
+      aboveFrac: above / (N + 1),
+      spell: longest * dt,
+      maxRate: maxRate
+    };
+  }
+
+  // Peak rate anywhere in the ramp. Smoothstep is steepest at its midpoint, so this is
+  // meaningfully higher than the average and is the number Strength has to clear.
+  function spinUpRate() {
+    if (P.spinUpDuration <= 0 || P.warmupDuration <= 0) return 0;
+    const steps = 240;
+    const span = Math.min(P.spinUpDuration, P.warmupDuration);
+    const dt = span / steps;
+    let worst = 0;
+    let prev = evaluate(-span, P);
+    for (let i = 1; i <= steps; i++) {
+      const v = evaluate(-span + dt * i, P);
+      const r = Math.abs(v - prev) / dt;
+      if (r > worst) worst = r;
+      prev = v;
+    }
+    return worst;
+  }
+
+  // ---- chart ----
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("chart");
+  const tip = document.getElementById("tip");
+  const wrap = document.getElementById("chartWrap");
+
+  const M = { t: 16, r: 16, b: 42, l: 56 };
+  let geom = null;
+
+  function el(name, attrs) {
+    const n = document.createElementNS(NS, name);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+
+  // A fixed 0.25 m tick step only suited a ~2 m range; across the wider stage and
+  // amplitude bands it would emit dozens of gridlines. Snap to a 1/2/2.5/5 decade step.
+  function tickStep(span, target) {
+    const raw = Math.max(1e-6, span / target);
+    const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const norm = raw / mag;
+    let m = 10;
+    if (norm <= 1) m = 1;
+    else if (norm <= 2) m = 2;
+    else if (norm <= 2.5) m = 2.5;
+    else if (norm <= 5) m = 5;
+    return m * mag;
+  }
+
+  function stepDp(step) {
+    for (let d = 0; d <= 3; d++) {
+      const scaled = step * Math.pow(10, d);
+      if (Math.abs(scaled - Math.round(scaled)) < 1e-9) return d;
+    }
+    return 3;
+  }
+
+  function niceBounds(lo, hi) {
+    const raw = Math.max(0.2, hi - lo);
+    const pad = Math.max(0.1, raw * 0.14);
+    const step = tickStep(raw + 2 * pad, 7);
+    return {
+      lo: Math.floor((lo - pad) / step) * step,
+      hi: Math.ceil((hi + pad) / step) * step,
+      step: step
+    };
+  }
+
+  function drawChart(chart, st) {
+    const W = Math.max(320, wrap.clientWidth - 16);
+    const H = Math.max(260, Math.min(400, Math.round(W * 0.46)));
+
+    svg.setAttribute("width", W);
+    svg.setAttribute("height", H);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    const iw = W - M.l - M.r;
+    const ih = H - M.t - M.b;
+
+    const rel = chart.rel;
+    let lo = Infinity, hi = -Infinity;
+    for (let i = 0; i <= N; i++) {
+      if (rel[i] < lo) lo = rel[i];
+      if (rel[i] > hi) hi = rel[i];
+    }
+
+    const b = niceBounds(Math.min(0, lo), Math.max(0, hi));
+    const dp = stepDp(b.step);
+
+    const tx = function (t) { return M.l + iw * (t - chart.t0) / (chart.t1 - chart.t0); };
+    const x = function (i) { return M.l + iw * i / N; };
+    const y = function (v) { return M.t + ih * (b.hi - v) / (b.hi - b.lo); };
+
+    geom = { W: W, H: H, iw: iw, ih: ih, x: x, y: y, chart: chart };
+
+    const sillY = y(0);
+    const zeroX = tx(0);
+
+    // warm-up band, drawn first so everything else sits over it
+    if (P.warmupDuration > 0) {
+      svg.appendChild(el("rect", {
+        x: M.l, y: M.t, width: Math.max(0, zeroX - M.l), height: ih,
+        fill: "var(--warm-band)"
+      }));
+    }
+
+    // grid + y axis
+    for (let v = b.lo; v <= b.hi + 1e-9; v += b.step) {
+      const yy = y(v);
+      svg.appendChild(el("line", {
+        x1: M.l, x2: M.l + iw, y1: yy, y2: yy,
+        stroke: "var(--line-soft)", "stroke-width": 1
+      }));
+      const t = el("text", {
+        x: M.l - 8, y: yy + 3.5, "text-anchor": "end",
+        "font-family": "var(--font-mono)", "font-size": 10,
+        fill: "var(--muted)"
+      });
+      const rounded = Math.abs(v) < 1e-9 ? 0 : v;
+      t.textContent = (rounded > 0 ? "+" : "") + rounded.toFixed(dp);
+      svg.appendChild(t);
+    }
+
+    // x axis: the warm-up start, t=0, then quarters of the season
+    const xTicks = [];
+    if (P.warmupDuration > 0) xTicks.push(chart.t0);
+    [0, 0.25, 0.5, 0.75, 1].forEach(function (f) { xTicks.push(P.period * f); });
+
+    xTicks.forEach(function (t) {
+      const xx = tx(t);
+      svg.appendChild(el("line", {
+        x1: xx, x2: xx, y1: M.t + ih, y2: M.t + ih + 4,
+        stroke: "var(--line)", "stroke-width": 1
+      }));
+      const lbl = el("text", {
+        x: xx, y: M.t + ih + 16, "text-anchor": "middle",
+        "font-family": "var(--font-mono)", "font-size": 10,
+        fill: "var(--muted)"
+      });
+      lbl.textContent = Math.round(t) + "s";
+      svg.appendChild(lbl);
+    });
+
+    const ax = el("text", {
+      x: M.l + iw / 2, y: H - 4, "text-anchor": "middle",
+      "font-family": "var(--font-mono)", "font-size": 9.5,
+      fill: "var(--muted)", "letter-spacing": "0.1em"
+    });
+    ax.textContent = "SIMULATED TIME";
+    svg.appendChild(ax);
+
+    // area between the curve and the sill, drawn twice under complementary
+    // clips so the part above the sill reads as water and the part below as
+    // exposed ground
+    let d = "M " + x(0) + " " + y(rel[0]);
+    for (let i = 1; i <= N; i++) d += " L " + x(i) + " " + y(rel[i]);
+    d += " L " + x(N) + " " + sillY + " L " + x(0) + " " + sillY + " Z";
+
+    const defs = el("defs", {});
+    const cAbove = el("clipPath", { id: "clipAbove" });
+    cAbove.appendChild(el("rect", { x: M.l, y: M.t, width: iw, height: Math.max(0, sillY - M.t) }));
+    const cBelow = el("clipPath", { id: "clipBelow" });
+    cBelow.appendChild(el("rect", { x: M.l, y: sillY, width: iw, height: Math.max(0, M.t + ih - sillY) }));
+    defs.appendChild(cAbove); defs.appendChild(cBelow);
+    svg.appendChild(defs);
+
+    svg.appendChild(el("path", { d: d, fill: "var(--water-fill)", "clip-path": "url(#clipAbove)" }));
+    svg.appendChild(el("path", { d: d, fill: "var(--dry-fill)", "clip-path": "url(#clipBelow)" }));
+
+    // sill datum
+    svg.appendChild(el("line", {
+      x1: M.l, x2: M.l + iw, y1: sillY, y2: sillY,
+      stroke: "var(--datum)", "stroke-width": 1.5, "stroke-dasharray": "5 4"
+    }));
+
+    // recording boundary
+    if (P.warmupDuration > 0) {
+      svg.appendChild(el("line", {
+        x1: zeroX, x2: zeroX, y1: M.t, y2: M.t + ih,
+        stroke: "var(--datum)", "stroke-width": 1.5
+      }));
+
+      const rl = el("text", {
+        x: zeroX + 5, y: M.t + ih - 7,
+        "font-family": "var(--font-mono)", "font-size": 9.5,
+        fill: "var(--muted)", "letter-spacing": "0.08em"
+      });
+      rl.textContent = "RECORDING STARTS";
+      svg.appendChild(rl);
+
+      const wl = el("text", {
+        x: M.l + 7, y: M.t + 13,
+        "font-family": "var(--font-mono)", "font-size": 9.5,
+        fill: "var(--muted)", "letter-spacing": "0.08em"
+      });
+      wl.textContent = "WARM-UP";
+      svg.appendChild(wl);
+    }
+
+    // in-place region labels, only where there is room and clear of the warm-up label
+    const labelX = M.l + (P.warmupDuration > 0 ? Math.max(8, zeroX - M.l + 6) : 8);
+    if (sillY - M.t > 26 && hi > 0) {
+      const l1 = el("text", {
+        x: labelX, y: M.t + 14,
+        "font-family": "var(--font-mono)", "font-size": 10,
+        fill: "var(--water)", "letter-spacing": "0.08em"
+      });
+      l1.textContent = "CHANNELS FLOWING";
+      svg.appendChild(l1);
+    }
+    if (M.t + ih - sillY > 40 && lo < 0) {
+      const l2 = el("text", {
+        x: labelX, y: M.t + ih - 22,
+        "font-family": "var(--font-mono)", "font-size": 10,
+        fill: "var(--dry)", "letter-spacing": "0.08em"
+      });
+      l2.textContent = "SYSTEM DRY";
+      svg.appendChild(l2);
+    }
+
+    // the curve: dashed while it is warm-up, solid once recording begins
+    let warmD = "", seasonD = "";
+    for (let i = 0; i <= N; i++) {
+      const seg = " " + x(i) + " " + y(rel[i]);
+      if (chart.t[i] <= 0) warmD += (warmD === "" ? "M" : " L") + seg;
+      if (chart.t[i] >= 0) seasonD += (seasonD === "" ? "M" : " L") + seg;
+    }
+
+    if (P.warmupDuration > 0 && warmD !== "") {
+      svg.appendChild(el("path", {
+        d: warmD, fill: "none", stroke: "var(--water)",
+        "stroke-width": 2, "stroke-dasharray": "4 3", opacity: 0.62,
+        "stroke-linejoin": "round", "stroke-linecap": "round"
+      }));
+    }
+
+    svg.appendChild(el("path", {
+      d: seasonD, fill: "none", stroke: "var(--water)",
+      "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"
+    }));
+
+    // hover layer
+    svg.appendChild(el("line", {
+      id: "hoverLine", x1: 0, x2: 0, y1: M.t, y2: M.t + ih,
+      stroke: "var(--datum)", "stroke-width": 1, opacity: 0
+    }));
+    svg.appendChild(el("circle", {
+      id: "hoverDot", r: 4.5, fill: "var(--water)",
+      stroke: "var(--panel)", "stroke-width": 2, opacity: 0
+    }));
+
+    svg.appendChild(el("rect", {
+      id: "hitArea", x: M.l, y: M.t, width: iw, height: ih,
+      fill: "transparent", style: "cursor:crosshair"
+    }));
+
+    attachHover();
+  }
+
+  function attachHover() {
+    const hit = svg.querySelector("#hitArea");
+    const line = svg.querySelector("#hoverLine");
+    const dot = svg.querySelector("#hoverDot");
+    if (!hit) return;
+
+    function move(ev) {
+      const r = svg.getBoundingClientRect();
+      const scale = geom.W / r.width;
+      const px = (ev.clientX - r.left) * scale;
+      let i = Math.round((px - M.l) / geom.iw * N);
+      i = Math.max(0, Math.min(N, i));
+
+      const v = geom.chart.rel[i];
+      const t = geom.chart.t[i];
+      const xx = geom.x(i), yy = geom.y(v);
+
+      const warm = t < 0;
+      const flowing = v > 0;
+
+      line.setAttribute("x1", xx); line.setAttribute("x2", xx);
+      line.setAttribute("opacity", 0.35);
+      dot.setAttribute("cx", xx); dot.setAttribute("cy", yy);
+      dot.setAttribute("fill", flowing ? "var(--water)" : "var(--dry)");
+      dot.setAttribute("opacity", warm ? 0.6 : 1);
+
+      const phase = warm
+        ? "warm-up Â· not recorded"
+        : (100 * t / Math.max(1e-6, P.period)).toFixed(0) + "% of season";
+
+      const stateClass = warm ? "warmv" : (flowing ? "flow" : "dryv");
+      const stateText = warm
+        ? "spin-up ramp"
+        : (flowing ? "channels flowing" : "below sill Â· dry");
+
+      tip.innerHTML =
+        "t <b>" + (t > 0 ? "" : "") + t.toFixed(0) + "s</b> Â· " + phase + "<br>" +
+        "elev <b>" + (P.sillElevation + v).toFixed(3) + "</b><br>" +
+        "vs sill <b>" + (v > 0 ? "+" : "") + v.toFixed(3) + " m</b>" +
+        "<span class='state " + stateClass + "'>" + stateText + "</span>";
+
+      tip.classList.add("on");
+      const tw = tip.offsetWidth, th = tip.offsetHeight;
+      let left = xx / scale + 14;
+      if (left + tw > r.width - 4) left = xx / scale - tw - 14;
+      let top = yy / scale - th - 10;
+      if (top < 2) top = yy / scale + 14;
+      tip.style.left = left + "px";
+      tip.style.top = top + "px";
+    }
+
+    function leave() {
+      tip.classList.remove("on");
+      line.setAttribute("opacity", 0);
+      dot.setAttribute("opacity", 0);
+    }
+
+    hit.addEventListener("pointermove", move);
+    hit.addEventListener("pointerdown", move);
+    hit.addEventListener("pointerleave", leave);
+  }
+
+  // ---- readouts ----
+  function render() {
+    SPEC.forEach(function (s) {
+      const o = inputs[s.key].output;
+      o.textContent = P[s.key].toFixed(s.dp) + (s.unit ? " " + s.unit : "");
+    });
+
+    const season = sampleSeason();
+    const st = stats(season);
+    const chart = sampleChart();
+    const spin = spinUpRate();
+
+    document.getElementById("sPeak").textContent = (st.peak > 0 ? "+" : "") + st.peak.toFixed(2);
+    document.getElementById("sFloor").textContent = (st.floor > 0 ? "+" : "") + st.floor.toFixed(2);
+    document.getElementById("sAbove").textContent = (st.aboveFrac * 100).toFixed(0);
+    document.getElementById("sAboveSec").textContent =
+      Math.round(st.aboveFrac * P.period) + "s of " + Math.round(P.period) + "s";
+    document.getElementById("sSpell").textContent = Math.round(st.spell);
+    document.getElementById("sRate").textContent = st.maxRate.toFixed(4);
+
+    document.getElementById("sSpin").textContent = P.warmupDuration > 0 ? spin.toFixed(4) : "â€”";
+    document.getElementById("sSpinNote").textContent =
+      P.warmupDuration <= 0 ? "no warm-up configured"
+        : (spin > st.maxRate ? "binding â€” exceeds the season" : "under the season rate");
+
+    // Mirrors the runtime warning in ParexStageHydrograph.Subscribe().
+    const warn = document.getElementById("warn");
+    if (P.spinUpDuration > P.warmupDuration + 1e-4) {
+      document.getElementById("warnText").textContent =
+        "Spin-up (" + Math.round(P.spinUpDuration) + "s) is longer than the warm-up (" +
+        Math.round(P.warmupDuration) + "s), so the ramp is cut off partway. The boundary starts " +
+        "mid-ramp instead of at the spin-up level, and the shock it creates may not have decayed " +
+        "before recording begins. Raise the warm-up to match.";
+      warn.classList.add("on");
+    } else {
+      warn.classList.remove("on");
+    }
+
+    const dpOf = {};
+    SPEC.forEach(function (s) { dpOf[s.key] = s.dp; });
+
+    const vecRows = VECTOR_ORDER.map(function (k) {
+      return "<span class='n'>" + k + "</span> = " + P[k].toFixed(dpOf[k]);
+    }).join("<br>");
+
+    const setupRows = SETUP_KEYS.map(function (k) {
+      // spinUpStart is shown against the sill for legibility, but the C# field is world Y.
+      const v = k === "spinUpStart" ? P.sillElevation + P.spinUpStart : P[k];
+      const name = k === "spinUpStart" ? "spinUpStartElevation" : k;
+      return "<span class='n'>" + name + "</span> = " + v.toFixed(dpOf[k]);
+    }).join("<br>");
+
+    document.getElementById("vec").innerHTML =
+      vecRows +
+      "<span class='sep'>Inspector only Â· not in the vector</span>" +
+      setupRows;
+
+    drawChart(chart, st);
+  }
+
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    const btn = this;
+    const dpOf = {};
+    SPEC.forEach(function (s) { dpOf[s.key] = s.dp; });
+
+    const text = VECTOR_ORDER.map(function (k) { return P[k].toFixed(dpOf[k]) + "f"; }).join(", ");
+    const payload = "new[] { " + text + " }  // " + VECTOR_ORDER.join(", ");
+
+    navigator.clipboard.writeText(payload).then(function () {
+      btn.textContent = "Copied";
+      setTimeout(function () { btn.textContent = "Copy"; }, 1400);
+    }).catch(function () {
+      btn.textContent = "Press Ctrl+C";
+      setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+    });
+  });
+
+  buildControls();
+  render();
+
+  let raf = null;
+  window.addEventListener("resize", function () {
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(render);
+  });
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+  // Standalone theme toggle. claude.ai stamped data-theme on :root via its own chrome; outside it we
+  // provide the same, persisted, defaulting to the OS preference the CSS media query already honours.
+  var root = document.documentElement, key = "parex-hydrograph-theme";
+  var saved = localStorage.getItem(key);
+  if (saved) root.setAttribute("data-theme", saved);
+  document.getElementById("themeToggle").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme");
+    if (!cur) cur = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    localStorage.setItem(key, next);
+  });
+})();
+</script>
+</body>
+</html>

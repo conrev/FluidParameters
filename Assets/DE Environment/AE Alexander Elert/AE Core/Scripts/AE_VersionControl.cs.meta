@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: fc68d75c803fc0c40af4a19e4be0916f
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 185061
+  packageName: C.V.P - Eucalyptus Forest
+  packageVersion: v.3.0
+  assetPath: Assets/DE Environment/AE Alexander Elert/AE Core/Scripts/AE_VersionControl.cs
+  uploadId: 448614

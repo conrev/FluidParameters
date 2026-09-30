@@ -1,0 +1,414 @@
+fileFormatVersion: 2
+guid: 31a84ad314e3a5c4283e8e32a273bfe8
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: lambert3
+    second: {fileID: 2100000, guid: a791a2fadc99d4aaeb4bf9c0df4e771e, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 3
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 50
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 0
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 1
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton:
+    - name: Eel(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: group
+      parentName: Eel(Clone)
+      position: {x: -0, y: 0.022374509, z: -0.04765224}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pasted__pCube2
+      parentName: group
+      position: {x: -0, y: -0.022374509, z: 0.04765224}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: -1, y: 1, z: 1}
+    - name: pasted__transform1
+      parentName: pasted__pCube2
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pasted__polySurface4
+      parentName: group
+      position: {x: -0, y: -0.022374509, z: 0.04765224}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 0.7125167, y: 1, z: 1}
+    - name: pasted__polySurface6
+      parentName: pasted__polySurface4
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: -1.5035036, y: 1, z: 1}
+    - name: pasted__transform8
+      parentName: pasted__polySurface6
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pasted__polySurface7
+      parentName: group
+      position: {x: -0, y: 0.15929572, z: 0.11830177}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 2.0567763, y: 2.0567763, z: 2.0567763}
+    - name: pasted__polySurface9
+      parentName: pasted__polySurface7
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: -1.2840307, y: 1.2840307, z: 1.2840307}
+    - name: pasted__transform11
+      parentName: pasted__polySurface9
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pasted__polySurface10
+      parentName: group
+      position: {x: -0, y: -0.022374509, z: 0.04765224}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1.3580983, y: 1, z: 1}
+    - name: pasted__polySurface12
+      parentName: pasted__polySurface10
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: -1, y: 1, z: 1}
+    - name: pasted__transform14
+      parentName: pasted__polySurface12
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pasted__polySurface13
+      parentName: group
+      position: {x: -0, y: -0.022374509, z: 0.04765224}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 0.42228335, y: 0.42228335, z: 0.57951194}
+    - name: pasted__polySurface15
+      parentName: pasted__polySurface13
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: -1, y: 1, z: 1}
+    - name: pasted__transform17
+      parentName: pasted__polySurface15
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pasted__polySurface17
+      parentName: group
+      position: {x: -0, y: 0.042016238, z: 0.04765224}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: -1.1097738, y: 1.1097738, z: 1.1097738}
+    - name: pasted__transform19
+      parentName: pasted__polySurface17
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pasted__polySurface18
+      parentName: group
+      position: {x: -0, y: -0.022374509, z: 0.04765224}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 0.2828534, y: 0.2828534, z: 0.2828534}
+    - name: ikHandle1
+      parentName: Eel(Clone)
+      position: {x: 0.20563295, y: 4.714973e-16, z: -1.5390716}
+      rotation: {x: 0.004519637, y: 0.9219949, z: 0.0107669365, w: -0.38702583}
+      scale: {x: 1, y: 1, z: 1}
+    - name: curve1
+      parentName: Eel(Clone)
+      position: {x: -0.00020215378, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle1
+      parentName: Eel(Clone)
+      position: {x: -0, y: 0, z: 2.3329566}
+      rotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: cluster1Handle
+      parentName: nurbsCircle1
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle13
+      parentName: Eel(Clone)
+      position: {x: -0.06569101, y: 0, z: 2.1432583}
+      rotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: cluster2Handle
+      parentName: nurbsCircle13
+      position: {x: 1.4817811e-10, y: 0, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle2
+      parentName: Eel(Clone)
+      position: {x: 0.04967309, y: 0, z: 1.7634087}
+      rotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: cluster3Handle
+      parentName: nurbsCircle2
+      position: {x: -0, y: 0.048757672, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle3
+      parentName: Eel(Clone)
+      position: {x: -0.05656721, y: 0, z: 1.3384382}
+      rotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: cluster4Handle
+      parentName: nurbsCircle3
+      position: {x: -0, y: -0.005848289, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle4
+      parentName: Eel(Clone)
+      position: {x: -0, y: 0, z: 0.90032417}
+      rotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: cluster5Handle
+      parentName: nurbsCircle4
+      position: {x: -0, y: -0.014753043, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle5
+      parentName: Eel(Clone)
+      position: {x: -0, y: 0, z: 0.41401774}
+      rotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: cluster6Handle
+      parentName: nurbsCircle5
+      position: {x: -0, y: 0.019050926, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle6
+      parentName: Eel(Clone)
+      position: {x: -0, y: 0, z: -0.015333942}
+      rotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: cluster7Handle
+      parentName: nurbsCircle6
+      position: {x: -0, y: 0.0087876, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle7
+      parentName: Eel(Clone)
+      position: {x: -0, y: 0, z: -0.4183988}
+      rotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: cluster8Handle
+      parentName: nurbsCircle7
+      position: {x: -0, y: 0.00056385994, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle8
+      parentName: Eel(Clone)
+      position: {x: -0, y: 0, z: -0.81708235}
+      rotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: cluster9Handle
+      parentName: nurbsCircle8
+      position: {x: -0, y: -0.009373545, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle9
+      parentName: Eel(Clone)
+      position: {x: -0, y: 0, z: -1.2464339}
+      rotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: cluster10Handle
+      parentName: nurbsCircle9
+      position: {x: -0, y: 0.010319113, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle10
+      parentName: Eel(Clone)
+      position: {x: -0, y: 0, z: -1.6451176}
+      rotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: cluster11Handle
+      parentName: nurbsCircle10
+      position: {x: -0, y: -0.004844904, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle11
+      parentName: Eel(Clone)
+      position: {x: -0, y: 0, z: -2.0569446}
+      rotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: cluster12Handle
+      parentName: nurbsCircle11
+      position: {x: -0, y: 0.013406515, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: nurbsCircle12
+      parentName: Eel(Clone)
+      position: {x: -0, y: 0, z: -2.4293413}
+      rotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: cluster13Handle
+      parentName: nurbsCircle12
+      position: {x: -0, y: 0.062088016, z: -0.0000000037252907}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: sine1Handle
+      parentName: Eel(Clone)
+      position: {x: -0.008008963, y: -1.6653347e-16, z: 0.0768075}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 5.012298, y: 5.012298, z: 5.012298}
+    - name: joint1
+      parentName: Eel(Clone)
+      position: {x: 0.37971973, y: -2.4651906e-32, z: 2.3329566}
+      rotation: {x: 0.016241493, y: -0.7096756, z: -0.016368913, w: 0.7041512}
+      scale: {x: 1.0000001, y: 1, z: 1}
+    - name: joint2
+      parentName: joint1
+      position: {x: -0.57015437, y: 4.1633367e-17, z: 0}
+      rotation: {x: 0.009467072, y: 0.039831936, z: -0.49082285, w: 0.87029696}
+      scale: {x: 1, y: 1.0000001, z: 1}
+    - name: joint3
+      parentName: joint2
+      position: {x: -0.42497042, y: -9.377264e-16, z: 0}
+      rotation: {x: -0.0032284772, y: -0.06473052, z: -0.05011864, w: 0.99663824}
+      scale: {x: 1.0000002, y: 0.9999999, z: 1.0000002}
+    - name: joint4
+      parentName: joint3
+      position: {x: -0.440299, y: 1.9428906e-16, z: 0}
+      rotation: {x: -0.00032036557, y: 0.01172045, z: 0.027202444, w: 0.9995612}
+      scale: {x: 1.0000005, y: 0.99999994, z: 1.0000005}
+    - name: joint5
+      parentName: joint4
+      position: {x: -0.48679957, y: 1.31839e-16, z: 0}
+      rotation: {x: -0.00018998046, y: 0.010914108, z: 0.017627077, w: 0.999785}
+      scale: {x: 0.99999964, y: 1.0000001, z: 0.9999994}
+    - name: joint6
+      parentName: joint5
+      position: {x: -0.42937392, y: -8.2399365e-16, z: 0}
+      rotation: {x: 0.0000054546967, y: -0.00025494205, z: 0.021283748, w: 0.99977344}
+      scale: {x: 1, y: 0.99999994, z: 1.0000004}
+    - name: joint7
+      parentName: joint6
+      position: {x: -0.40327907, y: -2.810252e-16, z: 0}
+      rotation: {x: 0.016677747, y: -0.60179543, z: 0.005084245, w: 0.7984599}
+      scale: {x: 1.0000002, y: 0.9999999, z: 1.0000004}
+    - name: joint8
+      parentName: joint7
+      position: {x: -0.4002213, y: -4.7184473e-16, z: 0}
+      rotation: {x: -0.0032270707, y: -0.099119894, z: -0.0060109184, w: 0.9950521}
+      scale: {x: 1, y: 0.99999994, z: 0.99999976}
+    - name: joint9
+      parentName: joint8
+      position: {x: -0.42970908, y: 6.2450045e-17, z: 0}
+      rotation: {x: 0.0000010857478, y: 0.00011551041, z: -0.009674273, w: 0.9999532}
+      scale: {x: 1, y: 0.99999994, z: 1}
+    - name: joint10
+      parentName: joint9
+      position: {x: -0.39878, y: 2.409531e-15, z: 0}
+      rotation: {x: 0.0000052633804, y: -0.00025182634, z: 0.021095838, w: 0.9997774}
+      scale: {x: 1.0000006, y: 1.0000001, z: 1.0000005}
+    - name: joint11
+      parentName: joint10
+      position: {x: -0.41266513, y: -4.7184473e-16, z: 0}
+      rotation: {x: 0.00003639044, y: 0.0006565002, z: -0.055188444, w: 0.99847573}
+      scale: {x: 1.0000008, y: 0.99999994, z: 1.0000007}
+    - name: joint12
+      parentName: joint11
+      position: {x: -0.37280896, y: -1.7000289e-16, z: 0}
+      rotation: {x: -0.016624007, y: 0.7069113, z: 0.016623994, w: 0.7069113}
+      scale: {x: 1.0000002, y: 1, z: 1}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 50
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 1
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 0
+  remapMaterialsIfMaterialImportModeIsNone: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

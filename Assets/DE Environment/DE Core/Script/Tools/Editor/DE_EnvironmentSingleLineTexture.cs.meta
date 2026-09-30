@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 88ecdc7603d079343863e17fa8464392
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 185061
+  packageName: C.V.P - Eucalyptus Forest
+  packageVersion: v.3.0
+  assetPath: Assets/DE Environment/DE Core/Script/Tools/Editor/DE_EnvironmentSingleLineTexture.cs
+  uploadId: 448614

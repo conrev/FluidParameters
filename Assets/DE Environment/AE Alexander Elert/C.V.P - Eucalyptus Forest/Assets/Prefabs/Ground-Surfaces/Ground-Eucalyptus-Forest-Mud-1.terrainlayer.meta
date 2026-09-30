@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: e646820af1b78374ca137d1b3a68daf1
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 8574412962073106934
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 185061
+  packageName: C.V.P - Eucalyptus Forest
+  packageVersion: v.3.0
+  assetPath: Assets/DE Environment/C.V.P - Eucalyptus Forest/Assets/Prefabs/Ground-Surfaces/Ground-Eucalyptus-Forest-Mud-1.terrainlayer
+  uploadId: 448614

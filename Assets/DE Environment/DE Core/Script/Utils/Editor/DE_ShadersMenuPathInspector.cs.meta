@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 14bbb642d2ca3854083000ad9e78099a
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 185061
+  packageName: C.V.P - Eucalyptus Forest
+  packageVersion: v.3.0
+  assetPath: Assets/DE Environment/DE Core/Script/Utils/Editor/DE_ShadersMenuPathInspector.cs
+  uploadId: 448614

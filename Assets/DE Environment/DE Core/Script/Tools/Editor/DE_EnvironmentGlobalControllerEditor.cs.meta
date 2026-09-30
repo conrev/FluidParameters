@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 2c3b66b6111762e4984612a88ee28af2
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 185061
+  packageName: C.V.P - Eucalyptus Forest
+  packageVersion: v.3.0
+  assetPath: Assets/DE Environment/DE Core/Script/Tools/Editor/DE_EnvironmentGlobalControllerEditor.cs
+  uploadId: 448614

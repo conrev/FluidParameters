@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: fc6366801fb98cf46929e01ff07baaa5
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 185061
+  packageName: C.V.P - Eucalyptus Forest
+  packageVersion: v.3.0
+  assetPath: Assets/DE Environment/DE Core/Script/Utils/DE_Environment.Utils.asmdef
+  uploadId: 448614

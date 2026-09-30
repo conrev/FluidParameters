@@ -1,0 +1,16 @@
+{
+    "_name": "Run_15.19999",
+    "_parameter": {
+        "q": 15.199990272521973
+    },
+    "_simulationData": {
+        "fluidDepth": 0.38788217306137087,
+        "fluidVelocity": {
+            "x": -1.9300999641418458,
+            "y": 0.0,
+            "z": 0.11098287999629975
+        }
+    },
+    "snapshotPath": "Snapshots\\Run_15.19999_snapshot{0}.json",
+    "thumbnailPath": "Thumbnails\\Run_15.19999.png"
+}
